@@ -29,13 +29,23 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Extract project
-        run: |
-          unzip -q DARKWOOD-project.zip -d project
+        run: unzip -q DARKWOOD-project.zip -d project
 
       - name: Install dependencies
         working-directory: project
         run: npm install
+
+      - name: Build web game
+        working-directory: project
+        run: npm run build
+
+      - name: Sync Android
+        working-directory: project
+        run: npx cap sync android
 
       - name: Build APK
         working-directory: project/android
